@@ -1,0 +1,173 @@
+{
+  "page": {
+    "title": "VELURA",
+    "description": "Explore o portfólio cinematográfico da VELURA: design digital, motion, arte 3D e experiências criativas para marcas e parceiros."
+  },
+  "language": {
+    "selectorLabel": "Selecionar idioma",
+    "switchTo": "Mudar idioma para {{language}}"
+  },
+  "brand": {
+    "homeLabel": "Página inicial da VELURA"
+  },
+  "header": {
+    "note": "Ateliê digital independente",
+    "location": "No mundo todo / 2025",
+    "explore": "Explorar"
+  },
+  "navigation": {
+    "index": "Índice / Navegação",
+    "close": "Fechar",
+    "home": "Início",
+    "work": "Trabalhos selecionados",
+    "studio": "Estúdio",
+    "capabilities": "Especialidades",
+    "contact": "Contato",
+    "location": "Paris / Por toda parte",
+    "ariaLabel": "Navegação principal"
+  },
+  "hero": {
+    "creativeDirection": "Direção criativa",
+    "digitalMatter": "Matéria digital",
+    "motionCode": "Movimento e código",
+    "artworkAlt": "Imagem provisória com o texto: falta colocar",
+    "specimen": "Espécime V–001",
+    "statementLeftFirst": "Criamos experiências",
+    "statementLeftSecond": "digitais com presença.",
+    "statementRightFirst": "Direção de arte para telas",
+    "statementRightSecond": "que não ficam paradas.",
+    "enterField": "Entre no universo"
+  },
+  "sectionLabels": {
+    "position": "Posicionamento",
+    "studioMark": "VELURA / ESTÚDIO",
+    "selectedWork": "Trabalhos selecionados",
+    "workPeriod": "2023—2025",
+    "studio": "O estúdio",
+    "studioMeta": "MATÉRIA + SIGNIFICADO",
+    "capabilities": "Especialidades",
+    "capabilitiesMeta": "ATUAÇÃO COMPLETA",
+    "process": "Processo",
+    "processMeta": "SEM FÓRMULA FIXA"
+  },
+  "manifesto": {
+    "kickerFirst": "Não é decoração.",
+    "kickerSecond": "É mudança de percepção.",
+    "statement": "Coreografamos <em>luz, tipografia,</em> som e código em experiências digitais que habitam o espaço entre um filme, um objeto e um universo.",
+    "aside": "A VELURA é um estúdio criativo independente que cria identidades e experiências digitais para pessoas conectadas à cultura."
+  },
+  "portal": {
+    "ariaLabel": "Transição visual",
+    "statementFirst": "Um objeto.",
+    "statementSecond": "Infinitas formas.",
+    "scrollCue": "ROLE PARA TRANSFORMAR"
+  },
+  "work": {
+    "headingFirst": "Mundos",
+    "headingSecond": "em foco.",
+    "description": "Um índice vivo de experimentos, identidades, imagens em movimento e ideias espaciais. Cada projeto é uma nova porta.",
+    "filtersLabel": "Filtrar projetos",
+    "openProject": "Ver projeto: {{title}}",
+    "viewProject": "Ver projeto"
+  },
+  "categories": {
+    "all": "Todos",
+    "web": "Web",
+    "motion": "Motion",
+    "threeD": "3D",
+    "digitalArt": "Arte digital",
+    "characters": "Personagens",
+    "experimental": "Experimental"
+  },
+  "projects": {
+    "softSystems": {
+      "title": "Sistemas Suaves",
+      "description": "Um estudo de matéria, tensão, reflexos e tecidos impossíveis."
+    },
+    "nocturne": {
+      "title": "Índice Noturno",
+      "description": "Um arquivo editorial pensado para ser lido como um filme."
+    },
+    "afterimage": {
+      "title": "Imagem Residual",
+      "description": "Tipografia cinética que permanece quando o quadro desaparece."
+    },
+    "liminal": {
+      "title": "Corpo Liminar",
+      "description": "Uma identidade digital entre o humano e o artefato."
+    },
+    "field": {
+      "title": "Campo / 02",
+      "description": "Um campo de luz responsivo, moldado pelo movimento."
+    },
+    "relic": {
+      "title": "Relíquia Sintética",
+      "description": "Um objeto especulativo resgatado de um futuro ainda por escrever."
+    }
+  },
+  "feature": {
+    "label": "Estudo em destaque / 01:42",
+    "artworkAlt": "Imagem provisória com o texto: falta colocar",
+    "playAriaLabel": "Reproduzir filme do estudo",
+    "play": "Reproduzir filme do estudo",
+    "titleFirst": "A FORMA",
+    "titleSecond": "LEMBRA",
+    "description": "Um experimento cinematográfico sobre memória, pressão e transformação.",
+    "credits": "Direção / 3D / Motion",
+    "year": "VELURA, 2025"
+  },
+  "studio": {
+    "introFirst": "Fazemos o",
+    "title": "INESPERADO",
+    "introLast": "parecer inevitável.",
+    "description": "A VELURA reúne estratégia, direção de arte, design, motion e desenvolvimento em um processo contínuo. Pensar e fazer caminham juntos.",
+    "quote": "“A tela não é uma página. É matéria.”"
+  },
+  "capabilities": {
+    "intro": "Da primeira ideia ao último quadro.",
+    "web": {
+      "title": "Experiências web",
+      "description": "Ambientes digitais com personalidade."
+    },
+    "motion": {
+      "title": "Sistemas de movimento",
+      "description": "Aberturas, filmes, identidades e ritmo visual."
+    },
+    "threeD": {
+      "title": "Universos 3D",
+      "description": "Objetos, espaços, personagens e matéria impossível."
+    },
+    "digitalArt": {
+      "title": "Arte digital",
+      "description": "Imagens entre o design e o sonho."
+    }
+  },
+  "process": {
+    "think": "Pensar.",
+    "disturb": "Provocar.",
+    "refine": "Refinar.",
+    "stepOne": "Encontramos a tensão central: aquilo que vale a pena fazer sentir.",
+    "stepTwo": "Prototipamos em movimento, não em promessas estáticas.",
+    "stepThree": "Cuidamos de cada detalhe até o último cinco por cento."
+  },
+  "contact": {
+    "eyebrow": "Novas parcerias / 2025",
+    "titleFirst": "FALE",
+    "titleSecond": "CONOSCO.",
+    "emailLabel": "Enviar e-mail para a VELURA",
+    "availability": "DISPONÍVEL NO MUNDO TODO",
+    "socials": "INSTAGRAM / ARE.NA / BEHANCE"
+  },
+  "footer": {
+    "descriptionFirst": "Estúdio criativo de",
+    "descriptionSecond": "experiências digitais.",
+    "copyright": "© 2025 VELURA",
+    "imageNote": "Todas as imagens são estudos originais.",
+    "backToTop": "Voltar ao início"
+  },
+  "modal": {
+    "close": "Fechar",
+    "projectStudy": "Estudo de projeto / Apresentação provisória",
+    "readyForImagery": "Imagens e filme finais em desenvolvimento."
+  }
+}

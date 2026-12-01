@@ -1,0 +1,173 @@
+{
+  "page": {
+    "title": "VELURA",
+    "description": "Explore VELURA’s cinematic portfolio of web design, motion, 3D art and digital experiences, showcasing creative work for clients and collaborators."
+  },
+  "language": {
+    "selectorLabel": "Select language",
+    "switchTo": "Switch language to {{language}}"
+  },
+  "brand": {
+    "homeLabel": "VELURA home"
+  },
+  "header": {
+    "note": "Independent digital atelier",
+    "location": "Worldwide / 2025",
+    "explore": "Explore"
+  },
+  "navigation": {
+    "index": "Index / Navigation",
+    "close": "Close",
+    "home": "Home",
+    "work": "Selected work",
+    "studio": "Studio",
+    "capabilities": "Capabilities",
+    "contact": "Contact",
+    "location": "Paris / Everywhere",
+    "ariaLabel": "Main navigation"
+  },
+  "hero": {
+    "creativeDirection": "Creative direction",
+    "digitalMatter": "Digital matter",
+    "motionCode": "Motion & code",
+    "artworkAlt": "Placeholder image reading: falta colocar",
+    "specimen": "Specimen V–001",
+    "statementLeftFirst": "We create digital",
+    "statementLeftSecond": "experiences with gravity.",
+    "statementRightFirst": "Art direction for screens",
+    "statementRightSecond": "that refuse to stand still.",
+    "enterField": "Enter the field"
+  },
+  "sectionLabels": {
+    "position": "Position",
+    "studioMark": "VELURA / STUDIO",
+    "selectedWork": "Selected work",
+    "workPeriod": "2023—2025",
+    "studio": "The studio",
+    "studioMeta": "MATTER + MEANING",
+    "capabilities": "Capabilities",
+    "capabilitiesMeta": "FULL SPECTRUM",
+    "process": "Process",
+    "processMeta": "NO FIXED FORMULA"
+  },
+  "manifesto": {
+    "kickerFirst": "Not decoration.",
+    "kickerSecond": "A shift in perception.",
+    "statement": "We choreograph <em>light, type,</em> sound and code into digital experiences that live somewhere between a film, an object and a world.",
+    "aside": "VELURA is an independent creative studio building expressive digital identities and experiences for culture-forward people."
+  },
+  "portal": {
+    "ariaLabel": "Visual transition",
+    "statementFirst": "One object.",
+    "statementSecond": "Infinite states.",
+    "scrollCue": "SCROLL TO TRANSFORM"
+  },
+  "work": {
+    "headingFirst": "Selected",
+    "headingSecond": "worlds.",
+    "description": "A living index of experiments, identities, moving images and spatial ideas. Each project is a different door.",
+    "filtersLabel": "Filter projects",
+    "openProject": "View {{title}} project",
+    "viewProject": "View project"
+  },
+  "categories": {
+    "all": "All",
+    "web": "Web",
+    "motion": "Motion",
+    "threeD": "3D",
+    "digitalArt": "Digital Art",
+    "characters": "Characters",
+    "experimental": "Experimental"
+  },
+  "projects": {
+    "softSystems": {
+      "title": "Soft Systems",
+      "description": "A material study in tension, reflection and impossible fabric."
+    },
+    "nocturne": {
+      "title": "Nocturne Index",
+      "description": "An editorial archive designed to be read like a film."
+    },
+    "afterimage": {
+      "title": "Afterimage",
+      "description": "Kinetic typography that lingers after the frame disappears."
+    },
+    "liminal": {
+      "title": "Liminal Body",
+      "description": "A digital identity suspended between human and artifact."
+    },
+    "field": {
+      "title": "Field / 02",
+      "description": "A responsive light field shaped by movement."
+    },
+    "relic": {
+      "title": "Synthetic Relic",
+      "description": "A speculative object recovered from an unwritten future."
+    }
+  },
+  "feature": {
+    "label": "Featured study / 01:42",
+    "artworkAlt": "Placeholder image reading: falta colocar",
+    "playAriaLabel": "Play study film",
+    "play": "Play study film",
+    "titleFirst": "THE SHAPE",
+    "titleSecond": "REMEMBERS",
+    "description": "A cinematic material experiment about memory, pressure and transformation.",
+    "credits": "Direction / 3D / Motion",
+    "year": "VELURA, 2025"
+  },
+  "studio": {
+    "introFirst": "We make the",
+    "title": "UNEXPECTED",
+    "introLast": "feel inevitable.",
+    "description": "VELURA brings strategy, art direction, design, motion and development into one continuous process. No hand-offs between thinking and making.",
+    "quote": "“The screen is not a page. It is a material.”"
+  },
+  "capabilities": {
+    "intro": "From first thought to final frame.",
+    "web": {
+      "title": "Web experiences",
+      "description": "Digital environments with a point of view."
+    },
+    "motion": {
+      "title": "Motion systems",
+      "description": "Titles, films, identities and visual rhythm."
+    },
+    "threeD": {
+      "title": "3D worlds",
+      "description": "Objects, spaces, characters and impossible matter."
+    },
+    "digitalArt": {
+      "title": "Digital art",
+      "description": "Images that live between design and dream."
+    }
+  },
+  "process": {
+    "think": "Think.",
+    "disturb": "Disturb.",
+    "refine": "Refine.",
+    "stepOne": "We find the central tension—the thing worth making felt.",
+    "stepTwo": "We prototype in motion, not in static promises.",
+    "stepThree": "We obsess over the last five percent."
+  },
+  "contact": {
+    "eyebrow": "New collaborations / 2025",
+    "titleFirst": "MAKE",
+    "titleSecond": "CONTACT.",
+    "emailLabel": "Email VELURA",
+    "availability": "AVAILABLE WORLDWIDE",
+    "socials": "INSTAGRAM / ARE.NA / BEHANCE"
+  },
+  "footer": {
+    "descriptionFirst": "Creative studio for",
+    "descriptionSecond": "designed experiences.",
+    "copyright": "© 2025 VELURA",
+    "imageNote": "All images are original studies.",
+    "backToTop": "Back to surface"
+  },
+  "modal": {
+    "close": "Close",
+    "projectStudy": "Project study / Placeholder presentation",
+    "readyForImagery": "Ready for final imagery and film."
+  }
+}

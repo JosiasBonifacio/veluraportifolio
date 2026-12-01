@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <rect width="1000" height="1000" fill="#080907" />
+  <circle cx="500" cy="500" r="430" fill="none" stroke="#6684D9" stroke-width="2" />
+  <circle cx="500" cy="500" r="395" fill="none" stroke="#E9E8DF" stroke-opacity=".2" stroke-width="1" stroke-dasharray="4 14" />
+  <text
+    x="500"
+    y="510"
+    fill="#E9E8DF"
+    font-family="DM Mono, monospace"
+    font-size="42"
+    letter-spacing="3"
+    text-anchor="middle"
+    dominant-baseline="middle"
+  >falta colocar</text>
+</svg>

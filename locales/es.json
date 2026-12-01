@@ -1,0 +1,173 @@
+{
+  "page": {
+    "title": "VELURA",
+    "description": "Explora el portafolio cinematográfico de VELURA: diseño digital, motion, arte 3D y experiencias creativas para marcas y colaboradores."
+  },
+  "language": {
+    "selectorLabel": "Seleccionar idioma",
+    "switchTo": "Cambiar idioma a {{language}}"
+  },
+  "brand": {
+    "homeLabel": "Inicio de VELURA"
+  },
+  "header": {
+    "note": "Atelier digital independiente",
+    "location": "En todo el mundo / 2025",
+    "explore": "Explorar"
+  },
+  "navigation": {
+    "index": "Índice / Navegación",
+    "close": "Cerrar",
+    "home": "Inicio",
+    "work": "Proyectos seleccionados",
+    "studio": "Estudio",
+    "capabilities": "Especialidades",
+    "contact": "Contacto",
+    "location": "París / En todas partes",
+    "ariaLabel": "Navegación principal"
+  },
+  "hero": {
+    "creativeDirection": "Dirección creativa",
+    "digitalMatter": "Materia digital",
+    "motionCode": "Movimiento y código",
+    "artworkAlt": "Imagen provisional con el texto: falta colocar",
+    "specimen": "Muestra V–001",
+    "statementLeftFirst": "Creamos experiencias",
+    "statementLeftSecond": "digitales con presencia.",
+    "statementRightFirst": "Dirección de arte para pantallas",
+    "statementRightSecond": "que no se quedan quietas.",
+    "enterField": "Entra en el universo"
+  },
+  "sectionLabels": {
+    "position": "Enfoque",
+    "studioMark": "VELURA / ESTUDIO",
+    "selectedWork": "Proyectos seleccionados",
+    "workPeriod": "2023—2025",
+    "studio": "El estudio",
+    "studioMeta": "MATERIA + SIGNIFICADO",
+    "capabilities": "Especialidades",
+    "capabilitiesMeta": "ESPECTRO COMPLETO",
+    "process": "Proceso",
+    "processMeta": "SIN FÓRMULA FIJA"
+  },
+  "manifesto": {
+    "kickerFirst": "No es decoración.",
+    "kickerSecond": "Es cambiar la percepción.",
+    "statement": "Coreografiamos <em>luz, tipografía,</em> sonido y código en experiencias digitales que habitan el espacio entre una película, un objeto y un universo.",
+    "aside": "VELURA es un estudio creativo independiente que desarrolla identidades y experiencias digitales para personas vinculadas a la cultura."
+  },
+  "portal": {
+    "ariaLabel": "Transición visual",
+    "statementFirst": "Un objeto.",
+    "statementSecond": "Infinitas formas.",
+    "scrollCue": "DESLIZA PARA TRANSFORMAR"
+  },
+  "work": {
+    "headingFirst": "Mundos",
+    "headingSecond": "elegidos.",
+    "description": "Un índice vivo de experimentos, identidades, imágenes en movimiento e ideas espaciales. Cada proyecto abre una puerta.",
+    "filtersLabel": "Filtrar proyectos",
+    "openProject": "Ver proyecto: {{title}}",
+    "viewProject": "Ver proyecto"
+  },
+  "categories": {
+    "all": "Todos",
+    "web": "Web",
+    "motion": "Motion",
+    "threeD": "3D",
+    "digitalArt": "Arte digital",
+    "characters": "Personajes",
+    "experimental": "Experimental"
+  },
+  "projects": {
+    "softSystems": {
+      "title": "Sistemas Sutiles",
+      "description": "Un estudio material sobre tensión, reflejos y tejidos imposibles."
+    },
+    "nocturne": {
+      "title": "Índice Nocturno",
+      "description": "Un archivo editorial pensado para leerse como una película."
+    },
+    "afterimage": {
+      "title": "Posimagen",
+      "description": "Tipografía cinética que permanece cuando el encuadre desaparece."
+    },
+    "liminal": {
+      "title": "Cuerpo Liminar",
+      "description": "Una identidad digital suspendida entre lo humano y el artefacto."
+    },
+    "field": {
+      "title": "Campo / 02",
+      "description": "Un campo de luz adaptable, moldeado por el movimiento."
+    },
+    "relic": {
+      "title": "Reliquia Sintética",
+      "description": "Un objeto especulativo rescatado de un futuro aún por escribir."
+    }
+  },
+  "feature": {
+    "label": "Estudio destacado / 01:42",
+    "artworkAlt": "Imagen provisional con el texto: falta colocar",
+    "playAriaLabel": "Reproducir la película del estudio",
+    "play": "Reproducir la película del estudio",
+    "titleFirst": "LA FORMA",
+    "titleSecond": "RECUERDA",
+    "description": "Un experimento cinematográfico sobre memoria, presión y transformación.",
+    "credits": "Dirección / 3D / Motion",
+    "year": "VELURA, 2025"
+  },
+  "studio": {
+    "introFirst": "Hacemos que lo",
+    "title": "INESPERADO",
+    "introLast": "parezca inevitable.",
+    "description": "VELURA integra estrategia, dirección de arte, diseño, motion y desarrollo en un proceso continuo. Pensar y hacer van de la mano.",
+    "quote": "«La pantalla no es una página. Es materia.»"
+  },
+  "capabilities": {
+    "intro": "De la primera idea al último fotograma.",
+    "web": {
+      "title": "Experiencias web",
+      "description": "Entornos digitales con personalidad."
+    },
+    "motion": {
+      "title": "Sistemas de movimiento",
+      "description": "Títulos, películas, identidades y ritmo visual."
+    },
+    "threeD": {
+      "title": "Mundos 3D",
+      "description": "Objetos, espacios, personajes y materia imposible."
+    },
+    "digitalArt": {
+      "title": "Arte digital",
+      "description": "Imágenes entre el diseño y el sueño."
+    }
+  },
+  "process": {
+    "think": "Pensar.",
+    "disturb": "Provocar.",
+    "refine": "Refinar.",
+    "stepOne": "Encontramos la tensión central: aquello que merece hacerse sentir.",
+    "stepTwo": "Prototipamos en movimiento, no con promesas estáticas.",
+    "stepThree": "Cuidamos cada detalle hasta el último cinco por ciento."
+  },
+  "contact": {
+    "eyebrow": "Nuevas colaboraciones / 2025",
+    "titleFirst": "HABLEMOS",
+    "titleSecond": "AHORA.",
+    "emailLabel": "Enviar correo a VELURA",
+    "availability": "DISPONIBLES EN TODO EL MUNDO",
+    "socials": "INSTAGRAM / ARE.NA / BEHANCE"
+  },
+  "footer": {
+    "descriptionFirst": "Estudio creativo de",
+    "descriptionSecond": "experiencias digitales.",
+    "copyright": "© 2025 VELURA",
+    "imageNote": "Todas las imágenes son estudios originales.",
+    "backToTop": "Volver al inicio"
+  },
+  "modal": {
+    "close": "Cerrar",
+    "projectStudy": "Estudio de proyecto / Presentación provisional",
+    "readyForImagery": "Imágenes y película finales en desarrollo."
+  }
+}
