@@ -36,7 +36,10 @@
     "statementLeftSecond": "digitales con presencia.",
     "statementRightFirst": "Dirección de arte para pantallas",
     "statementRightSecond": "que no se quedan quietas.",
-    "enterField": "Entra en el universo"
+    "enterField": "Entra en el universo",
+    "motionEnable": "Activar movimiento del móvil",
+    "motionEnabled": "Movimiento activado",
+    "motionUnavailable": "Movimiento no disponible"
   },
   "sectionLabels": {
     "position": "Enfoque",

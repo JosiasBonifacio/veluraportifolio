@@ -36,7 +36,10 @@
     "statementLeftSecond": "experiences with gravity.",
     "statementRightFirst": "Art direction for screens",
     "statementRightSecond": "that refuse to stand still.",
-    "enterField": "Enter the field"
+    "enterField": "Enter the field",
+    "motionEnable": "Enable phone motion",
+    "motionEnabled": "Phone motion on",
+    "motionUnavailable": "Motion unavailable"
   },
   "sectionLabels": {
     "position": "Position",

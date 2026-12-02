@@ -36,7 +36,10 @@
     "statementLeftSecond": "digitais com presença.",
     "statementRightFirst": "Direção de arte para telas",
     "statementRightSecond": "que não ficam paradas.",
-    "enterField": "Entre no universo"
+    "enterField": "Entre no universo",
+    "motionEnable": "Ativar movimento do celular",
+    "motionEnabled": "Movimento ativo",
+    "motionUnavailable": "Movimento indisponível"
   },
   "sectionLabels": {
     "position": "Posicionamento",
