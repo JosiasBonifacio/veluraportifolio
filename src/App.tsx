@@ -4,6 +4,7 @@ import placeholderImage from "./assets/falta-colocar.svg";
 import heroEyeImage from "./assets/hero-eye.png";
 import spaceNebulaImage from "./assets/space-nebula.png";
 import contactEyeImage from "./assets/emerald-eye-moody-light.png";
+import contactEyeMobileImage from "./assets/contact-eye-mobile.png";
 import LanguageSelector from "./components/LanguageSelector";
 
 type CategoryKey = "web" | "motion" | "threeD" | "digitalArt" | "characters" | "experimental";
@@ -474,7 +475,10 @@ export default function App() {
       </section>
 
       <section id="contact" className="contact">
-        <img className="contact-eye" src={contactEyeImage} alt="" aria-hidden="true" />
+        <picture className="contact-eye">
+          <source media="(max-width: 800px)" srcSet={contactEyeMobileImage} />
+          <img src={contactEyeImage} alt="" aria-hidden="true" />
+        </picture>
         <span className="eyebrow">{t("contact.eyebrow")}</span>
         <h2><span>{t("contact.titleFirst")}</span><em>{t("contact.titleSecond")}</em></h2>
         <a href="mailto:studio@velura.design" aria-label={t("contact.emailLabel")}>

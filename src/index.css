@@ -168,7 +168,8 @@ button * { pointer-events: none; }
 
 .contact { min-height: 100vh; background: #06100f; position: relative; overflow: hidden; padding: 5vw 4vw 3vw; display: flex; flex-direction: column; justify-content: center; isolation: isolate; }
 .contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3,8,8,.12), transparent 50%, rgba(3,8,8,.12)), linear-gradient(0deg, rgba(3,8,8,.12), transparent 28%, transparent 72%, rgba(3,8,8,.06)); }
-.contact-eye { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 64% center; filter: brightness(1.25) saturate(1.08); }
+.contact-eye { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; }
+.contact-eye img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 64% center; filter: brightness(1.25) saturate(1.08); }
 .contact .eyebrow { position: absolute; z-index: 1; top: 40px; font: 9px "DM Mono"; text-transform: uppercase; }
 .contact h2 { position: absolute; z-index: 1; top: 52%; left: 50%; display: flex; flex-direction: column; align-items: center; gap: clamp(64px, 15vh, 160px); transform: translate(-50%, -50%); color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px #fff; font: clamp(100px, 18vw, 260px)/.8 "Instrument Serif"; letter-spacing: -.07em; margin: 0; text-align: center; opacity: .76; }
 .contact h2 em { color: transparent; font-weight: 400; mix-blend-mode: normal; }
@@ -264,6 +265,7 @@ footer p, footer > a:last-child { font: 8px/1.7 "DM Mono"; text-transform: upper
   .process-notes { width: 100%; margin-top: 9svh; }
   .process-notes p { grid-template-columns: 32px minmax(0, 1fr); padding: 16px 0 22px; font-size: 11px; }
   .contact { min-height: max(620px, 92svh); padding: 18px; }
+  .contact-eye img { object-position: center; }
   .contact .eyebrow { top: 28px; }
   .contact h2 { gap: clamp(32px, 7svh, 64px); font-size: clamp(64px, 20vw, 82px); }
   .contact > a { bottom: 96px; padding: 14px 18px; gap: 20px; }
