@@ -55,13 +55,11 @@ button * { pointer-events: none; }
 .menu-overlay nav span { font: 400 clamp(36px, 6vw, 88px)/1 "Instrument Serif"; }
 .menu-overlay nav svg { width: 30px; }
 
-.hero { min-height: 100svh; height: 1000px; max-height: 1200px; color: var(--paper); background: #030403; position: relative; overflow: hidden; isolation: isolate; }
-.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 47%, transparent 10%, #030403 70%); z-index: -1; }
+.hero { min-height: 100svh; height: 1000px; max-height: 1200px; color: var(--paper); background: #000; position: relative; overflow: hidden; isolation: isolate; }
 .hero-image-wrap { position: absolute; z-index: -2; left: 50%; top: 48%; width: min(41vw, 560px); aspect-ratio: 1; transform: translate(calc(-50% + var(--mx) * 16px), calc(-50% + var(--my) * 10px)); transition: transform .25s ease-out; }
 .hero-image-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; animation: breathe 7s ease-in-out infinite; }
 .hero-particles { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero-glow { position: absolute; z-index: 0; inset: -12%; border-radius: 50%; background: radial-gradient(circle, transparent 62%, rgba(104,196,185,.15) 74%, rgba(104,196,185,.07) 88%, transparent 98%); filter: blur(20px); }
-.hero-corner-art { position: absolute; z-index: -3; top: 12%; right: -13%; width: min(84vw, 1100px); height: auto; opacity: .72; mix-blend-mode: screen; pointer-events: none; }
+.motion-toggle { display: none; }
 .hero-copy { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 25vh 3vw 10vh; }
 .hero-copy > p { display: flex; justify-content: center; gap: 6vw; font: 8px "DM Mono"; text-transform: uppercase; letter-spacing: .14em; opacity: .65; margin-bottom: 3vh; }
 .hero h1 { font-size: clamp(90px, 16.2vw, 270px); line-height: .75; letter-spacing: -.085em; font-weight: 300; text-align: center; margin: 0; }
@@ -206,14 +204,15 @@ footer p, footer > a:last-child { font: 8px/1.7 "DM Mono"; text-transform: upper
   .language-selector { gap: 4px; }
   .language-button { width: 20px; height: 20px; }
   .hero { height: min(850px, 100svh); min-height: 680px; }
-  .hero-image-wrap { width: 84vw; top: 43%; }
-  .hero-corner-art { top: 15%; right: -35%; width: 130vw; }
+  .hero-image-wrap { width: 84vw; top: 43%; transform: translate(calc(-50% + var(--mx) * 24px), calc(-50% + var(--my) * 18px)); }
   .hero h1 { font-size: clamp(72px, 23vw, 100px); }
   .hero-copy { padding: 20svh 12px 10svh; }
   .hero-copy > p { gap: 15px; }
   .hero-copy > p span:nth-child(2) { display: none; }
   .hero-bottom { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 7svh; font-size: 10px; }
   .hero-bottom p { min-width: 0; }
+  .motion-toggle { position: absolute; z-index: 3; left: 50%; bottom: 94px; display: block; transform: translateX(-50%); border: 1px solid rgba(233,232,223,.36); border-radius: 999px; padding: 8px 12px; background: rgba(0,0,0,.7); color: var(--paper); font: 8px "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .motion-toggle:disabled { opacity: .65; }
   .scroll-cue { left: 18px; }
   .section-label { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 6px; font-size: 8px; letter-spacing: .08em; }
   .manifesto { padding: 70px 18px 120px; }

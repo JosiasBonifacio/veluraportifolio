@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import placeholderImage from "./assets/falta-colocar.svg";
 import heroEyeImage from "./assets/hero-eye.png";
-import spaceNebulaImage from "./assets/space-nebula.png";
 import contactEyeImage from "./assets/emerald-eye-moody-light.png";
 import contactEyeMobileImage from "./assets/contact-eye-mobile.png";
 import LanguageSelector from "./components/LanguageSelector";
 
+type DeviceOrientationConstructor = typeof DeviceOrientationEvent & {
+  requestPermission?: () => Promise<"granted" | "denied">;
+};
+type MotionStatus = "idle" | "enabled" | "unavailable";
 type CategoryKey = "web" | "motion" | "threeD" | "digitalArt" | "characters" | "experimental";
 type FilterCategory = "all" | CategoryKey;
 
@@ -93,8 +96,8 @@ function HeroParticles() {
           y,
           size: 0.55 + Math.random() * 0.65,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.16 + Math.random() * 0.32,
-          drift: 6 + Math.random() * 16,
+          speed: 0.55 + Math.random() * 0.55,
+          drift: 12 + Math.random() * 18,
           pulseSpeed: 0.24 + Math.random() * 0.34,
         };
       },
@@ -183,6 +186,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<FilterCategory>("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [progress, setProgress] = useState(0);
+  const [motionStatus, setMotionStatus] = useState<MotionStatus>("idle");
   const heroRef = useRef<HTMLElement>(null);
   const language = i18n.resolvedLanguage ?? i18n.language;
 
@@ -236,8 +240,53 @@ export default function App() {
     return () => document.body.classList.remove("is-locked");
   }, [menuOpen, selectedProject]);
 
+  useEffect(() => {
+    if (motionStatus !== "enabled") return;
+
+    let initialBeta: number | null = null;
+    let initialGamma: number | null = null;
+    const handleOrientation = (event: DeviceOrientationEvent) => {
+      if (event.beta === null || event.gamma === null || !heroRef.current) return;
+      if (initialBeta === null || initialGamma === null) {
+        initialBeta = event.beta;
+        initialGamma = event.gamma;
+      }
+
+      const x = Math.max(-1, Math.min(1, (event.gamma - initialGamma) / 30));
+      const y = Math.max(-1, Math.min(1, (event.beta - initialBeta) / 30));
+      heroRef.current.style.setProperty("--mx", x.toFixed(3));
+      heroRef.current.style.setProperty("--my", y.toFixed(3));
+    };
+
+    window.addEventListener("deviceorientation", handleOrientation);
+    return () => window.removeEventListener("deviceorientation", handleOrientation);
+  }, [motionStatus]);
+
+  const enableMotion = async () => {
+    if (!("DeviceOrientationEvent" in window)) {
+      setMotionStatus("unavailable");
+      return;
+    }
+
+    const orientationConstructor = window.DeviceOrientationEvent as DeviceOrientationConstructor;
+    if (typeof orientationConstructor.requestPermission === "function") {
+      try {
+        const permission = await orientationConstructor.requestPermission();
+        if (permission !== "granted") {
+          setMotionStatus("unavailable");
+          return;
+        }
+      } catch {
+        setMotionStatus("unavailable");
+        return;
+      }
+    }
+
+    setMotionStatus("enabled");
+  };
+
   const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (!heroRef.current) return;
+    if (!heroRef.current || motionStatus === "enabled") return;
     const x = (event.clientX / window.innerWidth - 0.5) * 2;
     const y = (event.clientY / window.innerHeight - 0.5) * 2;
     heroRef.current.style.setProperty("--mx", x.toFixed(3));
@@ -300,9 +349,7 @@ export default function App() {
 
       <section id="top" className="hero" ref={heroRef} onPointerMove={onPointerMove}>
         <HeroParticles />
-        <img className="hero-corner-art" src={spaceNebulaImage} alt="" aria-hidden="true" />
         <div className="hero-image-wrap">
-          <div className="hero-glow" aria-hidden="true" />
           <img src={heroEyeImage} alt={t("hero.eyeAlt")} />
         </div>
         <div className="hero-copy">
@@ -321,6 +368,19 @@ export default function App() {
             <p>{t("hero.statementRightFirst")}<br />{t("hero.statementRightSecond")}</p>
           </div>
         </div>
+        <button
+          type="button"
+          className="motion-toggle"
+          onClick={enableMotion}
+          disabled={motionStatus !== "idle"}
+          aria-live="polite"
+        >
+          {motionStatus === "enabled"
+            ? t("hero.motionEnabled")
+            : motionStatus === "unavailable"
+              ? t("hero.motionUnavailable")
+              : t("hero.motionEnable")}
+        </button>
         <a className="scroll-cue" href="#manifesto">
           <span>{t("hero.enterField")}</span>
           <i><Arrow /></i>
