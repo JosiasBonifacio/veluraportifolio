@@ -283,7 +283,7 @@ export default function ShowcaseModels() {
       activateScene(name, stage, progress);
     };
 
-    const animate = (time: number) => {
+    const animate = () => {
       if (!activeScene) {
         frameId = null;
         return;
@@ -293,11 +293,16 @@ export default function ShowcaseModels() {
       camera.lookAt(0, 0, 0);
       const bagProgress = reducedMotion ? 1 : smoothstep((activeProgress - 0.18) / 0.64);
       const assemblyProgress = reducedMotion ? 1 : smoothstep((activeProgress - 0.08) / 0.84);
+      const entranceProgress = reducedMotion ? 1 : smoothstep(activeProgress / 0.52);
+      const spinProgress = reducedMotion ? 1 : smoothstep(activeProgress / 0.58);
 
       activeModels.forEach((model) => {
-        const movement = reducedMotion ? 0 : Math.sin(time * 0.00045) * 0.025;
-        model.root.position.y = -0.1 + movement;
-        model.root.rotation.y = (model.key === "plate" ? -0.16 : 0.2) + (reducedMotion ? 0 : time * 0.00006);
+        model.root.position.y = -0.1 + (1 - entranceProgress) * 0.16;
+        const baseRotation = model.key === "plate" ? -0.16 : 0.2;
+        const spins = model.key === "appliance" || model.key === "plate" || model.key === "cup" ? Math.PI * 2 : 0;
+        model.root.rotation.y = baseRotation + spins * spinProgress;
+        
+      
 
         model.assemblyParts.forEach((part) => {
           part.object.position.lerpVectors(part.scatteredPosition, part.assembledPosition, assemblyProgress);
