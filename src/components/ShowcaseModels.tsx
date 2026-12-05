@@ -291,8 +291,8 @@ export default function ShowcaseModels() {
       frameId = window.requestAnimationFrame(animate);
       camera.position.lerp(cameraTargetPosition, reducedMotion ? 1 : 0.045);
       camera.lookAt(0, 0, 0);
-      const bagProgress = reducedMotion ? 1 : smoothstep((activeProgress - 0.18) / 0.64);
-      const assemblyProgress = reducedMotion ? 1 : smoothstep((activeProgress - 0.08) / 0.84);
+      const bagProgress = reducedMotion ? 1 : smoothstep((activeProgress - 0.18) / 0.4);
+      const assemblyProgress = reducedMotion ? 1 : smoothstep((activeProgress - 0.06) / 0.52);
       const entranceProgress = reducedMotion ? 1 : smoothstep(activeProgress / 0.52);
       const spinProgress = reducedMotion ? 1 : smoothstep(activeProgress / 0.58);
 
