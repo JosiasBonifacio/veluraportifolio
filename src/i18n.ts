@@ -14,7 +14,7 @@ function getInitialLanguage(): SupportedLanguage {
       ? null
       : window.localStorage.getItem(languageStorageKey);
 
-  return supportedLanguages.find((language) => language === savedLanguage) ?? "en";
+  return supportedLanguages.find((language) => language === savedLanguage) ?? "pt";
 }
 
 void i18n.use(initReactI18next).init({

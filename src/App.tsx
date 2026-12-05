@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import placeholderImage from "./assets/falta-colocar.svg";
+import * as THREE from "three";
 import heroEyeImage from "./assets/hero-eye.png";
 import contactEyeImage from "./assets/emerald-eye-moody-light.png";
 import contactEyeMobileImage from "./assets/contact-eye-mobile.png";
@@ -10,35 +10,7 @@ type DeviceOrientationConstructor = typeof DeviceOrientationEvent & {
   requestPermission?: () => Promise<"granted" | "denied">;
 };
 type MotionStatus = "idle" | "enabled" | "unavailable";
-type CategoryKey = "web" | "motion" | "threeD" | "digitalArt" | "characters" | "experimental";
-type FilterCategory = "all" | CategoryKey;
-
-type Project = {
-  id: string;
-  category: CategoryKey;
-  number: string;
-  format: "wide" | "tall" | "square";
-};
-
-const categories: FilterCategory[] = [
-  "all",
-  "web",
-  "motion",
-  "threeD",
-  "digitalArt",
-  "characters",
-  "experimental",
-];
-const projects: Project[] = [
-  { id: "softSystems", category: "threeD", number: "001", format: "tall" },
-  { id: "nocturne", category: "web", number: "002", format: "wide" },
-  { id: "afterimage", category: "motion", number: "003", format: "square" },
-  { id: "liminal", category: "characters", number: "004", format: "tall" },
-  { id: "field", category: "experimental", number: "005", format: "wide" },
-  { id: "relic", category: "digitalArt", number: "006", format: "square" },
-];
-
-const capabilities = ["web", "motion", "threeD", "digitalArt"] as const;
+const showcaseScenes = ["girar", "provar", "restaurar", "montar", "servir"] as const;
 
 function Mark() {
   return (
@@ -62,76 +34,323 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 function HeroParticles() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!canvas || !context) return;
+    const container = containerRef.current;
+    if (!container) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isMobile = window.matchMedia("(max-width: 800px)").matches;
     const eyeCenterY = isMobile ? 0.43 : 0.48;
-    const initialBounds = canvas.getBoundingClientRect();
+    const initialBounds = container.getBoundingClientRect();
     const eyeRadius = (isMobile ? 0.42 : Math.min(0.205, 280 / initialBounds.width)) * initialBounds.width + 24;
+    const createScreenPosition = () => {
+      let x = 0;
+      let y = 0;
+      let attempts = 0;
+      do {
+        x = Math.random();
+        y = Math.random();
+        attempts += 1;
+      } while (
+        attempts < 100 &&
+        Math.hypot(
+          x * initialBounds.width - initialBounds.width / 2,
+          y * initialBounds.height - eyeCenterY * initialBounds.height,
+        ) < eyeRadius
+      );
+      return { x, y };
+    };
     const particles = Array.from(
-      { length: isMobile ? 56 : 96 },
-      () => {
-        let x = 0;
-        let y = 0;
-        let attempts = 0;
-        do {
-          x = Math.random();
-          y = Math.random();
-          attempts += 1;
-        } while (
-          attempts < 100 &&
-          Math.hypot(
-            x * initialBounds.width - initialBounds.width / 2,
-            y * initialBounds.height - eyeCenterY * initialBounds.height,
-          ) < eyeRadius
-        );
-        return {
-          x,
-          y,
-          size: 0.55 + Math.random() * 0.65,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.55 + Math.random() * 0.55,
-          drift: 12 + Math.random() * 18,
-          pulseSpeed: 0.24 + Math.random() * 0.34,
-        };
-      },
+      { length: isMobile ? 250 : 500 },
+      () => ({
+        ...createScreenPosition(),
+        z: -(100 + Math.random() * 900),
+        size: 0.5 + Math.random() * 0.175,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.35 + Math.random() * 0.8,
+        drift: 0.15 + Math.random() * 0.8,
+        pulseSpeed: 0.24 + Math.random() * 0.34,
+        brightness: 0.55 + Math.random() * 1.1,
+        forwardSpeed: 12 + Math.random() * 34,
+      }),
     );
-    let width = 0;
-    let height = 0;
+    let width = initialBounds.width;
+    let height = initialBounds.height;
     let frame = 0;
     let isVisible = !("IntersectionObserver" in window);
+    let previousTimestamp = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let targetPointerX = 0;
+    let targetPointerY = 0;
+    const fov = 60;
+    const fieldOfViewScale = 2 * Math.tan(THREE.MathUtils.degToRad(fov / 2));
+    const hero = container.parentElement;
 
-    const draw = (time: number) => {
-      context.clearRect(0, 0, width, height);
-      particles.forEach((particle) => {
-        const pulse = reducedMotion ? 0.86 : 0.52 + ((Math.sin(time * particle.pulseSpeed + particle.phase) + 1) / 2) * 0.48;
-        const x = particle.x * width + Math.sin(time * particle.speed + particle.phase) * particle.drift;
-        const y = particle.y * height + Math.cos(time * particle.speed * 0.8 + particle.phase) * particle.drift;
-        const glowRadius = particle.size * 2.3;
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.domElement.className = "hero-particles-canvas";
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
 
-        const glow = context.createRadialGradient(x, y, 0, x, y, glowRadius);
-        glow.addColorStop(0, `rgba(255, 255, 255, ${pulse * 0.68})`);
-        glow.addColorStop(1, "rgba(255, 255, 255, 0)");
-        context.fillStyle = glow;
-        context.beginPath();
-        context.arc(x, y, glowRadius, 0, Math.PI * 2);
-        context.fill();
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 1200);
+    camera.lookAt(0, 0, -1);
 
-        context.fillStyle = `rgba(255, 255, 255, ${pulse})`;
-        context.beginPath();
-        context.arc(x, y, particle.size * (0.8 + pulse * 0.15), 0, Math.PI * 2);
-        context.fill();
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(particles.length * 3);
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute(
+      "aSize",
+      new THREE.Float32BufferAttribute(particles.map((particle) => particle.size), 1),
+    );
+    geometry.setAttribute(
+      "aPhase",
+      new THREE.Float32BufferAttribute(particles.map((particle) => particle.phase), 1),
+    );
+    geometry.setAttribute(
+      "aSpeed",
+      new THREE.Float32BufferAttribute(particles.map((particle) => particle.speed), 1),
+    );
+    geometry.setAttribute(
+      "aDrift",
+      new THREE.Float32BufferAttribute(particles.map((particle) => particle.drift), 1),
+    );
+    geometry.setAttribute(
+      "aPulseSpeed",
+      new THREE.Float32BufferAttribute(particles.map((particle) => particle.pulseSpeed), 1),
+    );
+    geometry.setAttribute(
+      "aBrightness",
+      new THREE.Float32BufferAttribute(particles.map((particle) => particle.brightness), 1),
+    );
+
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uViewportHeight: { value: height },
+        uPixelRatio: { value: 1 },
+        uReducedMotion: { value: reducedMotion ? 1 : 0 },
+        uEyeCenter: { value: new THREE.Vector2(width / 2, height * (1 - eyeCenterY)) },
+        uEyeRadius: { value: eyeRadius + 16 },
+      },
+      vertexShader: `
+        attribute float aSize;
+        attribute float aPhase;
+        attribute float aSpeed;
+        attribute float aDrift;
+        attribute float aPulseSpeed;
+        attribute float aBrightness;
+        uniform float uTime;
+        uniform float uViewportHeight;
+        uniform float uPixelRatio;
+        uniform float uReducedMotion;
+        varying float vPulse;
+        varying float vBrightness;
+
+        void main() {
+          float pulse = uReducedMotion > 0.5
+            ? 0.86
+            : 0.52 + ((sin(uTime * aPulseSpeed + aPhase) + 1.0) * 0.5) * 0.48;
+          vec3 pointPosition = position;
+          if (uReducedMotion < 0.5) {
+            pointPosition.x += sin(uTime * aSpeed + aPhase) * aDrift;
+            pointPosition.y += cos(uTime * aSpeed * 0.8 + aPhase) * aDrift;
+          }
+          vec4 viewPosition = modelViewMatrix * vec4(pointPosition, 1.0);
+          gl_Position = projectionMatrix * viewPosition;
+          float perspectiveSize = aSize * uViewportHeight / max(1.0, -viewPosition.z * 1.1547);
+          gl_PointSize = clamp(perspectiveSize * (0.8 + pulse * 0.15) * uPixelRatio, 1.0, 36.0);
+          vPulse = pulse;
+          vBrightness = aBrightness;
+        }
+      `,
+      fragmentShader: `
+        varying float vPulse;
+        varying float vBrightness;
+        uniform vec2 uEyeCenter;
+        uniform float uEyeRadius;
+
+        void main() {
+          if (distance(gl_FragCoord.xy, uEyeCenter) < uEyeRadius) discard;
+          float distanceFromCenter = length(gl_PointCoord - vec2(0.5)) * 2.0;
+          float glow = exp(-distanceFromCenter * distanceFromCenter * 5.5);
+          float core = exp(-distanceFromCenter * distanceFromCenter * 42.0);
+          float alpha = min(1.0, glow * 0.55 + core * 0.85) * vPulse * vBrightness;
+          vec3 color = mix(vec3(0.78, 0.84, 1.0), vec3(1.0), core);
+          gl_FragColor = vec4(color, alpha);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const points = new THREE.Points(geometry, material);
+    points.frustumCulled = false;
+    points.renderOrder = 1;
+    scene.add(points);
+
+    const meteors = Array.from({ length: 3 }, () => {
+      const baseY = Math.random() < 0.5
+        ? 0.055 + Math.random() * 0.055
+        : 0.89 + Math.random() * 0.055;
+      return {
+        x: Math.random() * 1.2 - 0.1,
+        y: baseY,
+        baseY,
+        z: -(250 + Math.random() * 700),
+        direction: Math.random() < 0.5 ? -1 : 1,
+        directionY: (Math.random() - 0.5) * 0.035,
+        speed: 0.18 + Math.random() * 0.14,
+        length: 9 + Math.random() * 8,
+        brightness: 0.45 + Math.random() * 0.4,
+      };
+    });
+    const meteorGeometry = new THREE.BufferGeometry();
+    meteorGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(new Float32Array(meteors.length * 3), 3),
+    );
+    meteorGeometry.setAttribute(
+      "aLength",
+      new THREE.Float32BufferAttribute(
+        meteors.map((meteor) => (meteor.length * -meteor.z * fieldOfViewScale) / height),
+        1,
+      ),
+    );
+    meteorGeometry.setAttribute(
+      "aDirection",
+      new THREE.Float32BufferAttribute(
+        meteors.flatMap((meteor) => [meteor.direction, -meteor.directionY]),
+        2,
+      ),
+    );
+    meteorGeometry.setAttribute(
+      "aBrightness",
+      new THREE.Float32BufferAttribute(meteors.map((meteor) => meteor.brightness), 1),
+    );
+    const meteorSizeAttribute = meteorGeometry.getAttribute("aLength");
+    const meteorMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        uViewportHeight: { value: height },
+        uPixelRatio: { value: 1 },
+        uEyeCenter: { value: new THREE.Vector2(width / 2, height * (1 - eyeCenterY)) },
+        uEyeRadius: { value: eyeRadius + 16 },
+      },
+      vertexShader: `
+        attribute float aLength;
+        attribute vec2 aDirection;
+        attribute float aBrightness;
+        uniform float uViewportHeight;
+        uniform float uPixelRatio;
+        varying vec2 vDirection;
+        varying float vBrightness;
+
+        void main() {
+          vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * viewPosition;
+          float perspectiveSize = aLength * uViewportHeight / max(1.0, -viewPosition.z * 1.1547);
+          gl_PointSize = clamp(perspectiveSize * uPixelRatio, 6.0, 40.0);
+          vDirection = aDirection;
+          vBrightness = aBrightness;
+        }
+      `,
+      fragmentShader: `
+        uniform vec2 uEyeCenter;
+        uniform float uEyeRadius;
+        varying vec2 vDirection;
+        varying float vBrightness;
+
+        void main() {
+          if (distance(gl_FragCoord.xy, uEyeCenter) < uEyeRadius) discard;
+          vec2 uv = gl_PointCoord * 2.0 - 1.0;
+          vec2 direction = normalize(vDirection);
+          float along = dot(uv, direction);
+          float across = abs(dot(uv, vec2(-direction.y, direction.x)));
+          float trail = (1.0 - smoothstep(0.055, 0.18, across))
+            * smoothstep(-1.0, -0.72, along)
+            * (1.0 - smoothstep(0.22, 1.0, along));
+          float head = exp(-((along - 0.2) * (along - 0.2) * 55.0 + across * across * 90.0));
+          float alpha = min(1.0, trail * 0.62 + head * 0.9) * vBrightness;
+          gl_FragColor = vec4(vec3(0.86, 0.93, 1.0), alpha);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const meteorPoints = new THREE.Points(meteorGeometry, meteorMaterial);
+    meteorPoints.frustumCulled = false;
+    meteorPoints.renderOrder = 2;
+    scene.add(meteorPoints);
+
+    const updateStarPosition = (index: number) => {
+      const particle = particles[index];
+      const distance = -particle.z;
+      const halfHeight = distance * Math.tan(THREE.MathUtils.degToRad(fov / 2));
+      const halfWidth = halfHeight * (width / height);
+      geometry.attributes.position.setXYZ(
+        index,
+        (particle.x * 2 - 1) * halfWidth,
+        (1 - particle.y * 2) * halfHeight,
+        particle.z,
+      );
+    };
+    const updateMeteorPositions = (delta: number) => {
+      meteors.forEach((meteor, index) => {
+        meteor.x += meteor.direction * meteor.speed * delta;
+        meteor.y += meteor.directionY * meteor.speed * delta;
+        if (meteor.direction > 0 && meteor.x > 1.12) {
+          meteor.x = -0.12;
+          meteor.y = meteor.baseY;
+        }
+        if (meteor.direction < 0 && meteor.x < -0.12) {
+          meteor.x = 1.12;
+          meteor.y = meteor.baseY;
+        }
+
+        const distance = -meteor.z;
+        const halfHeight = distance * Math.tan(THREE.MathUtils.degToRad(fov / 2));
+        const halfWidth = halfHeight * (width / height);
+        meteorGeometry.attributes.position.setXYZ(
+          index,
+          (meteor.x * 2 - 1) * halfWidth,
+          (1 - meteor.y * 2) * halfHeight,
+          meteor.z,
+        );
       });
+      meteorGeometry.attributes.position.needsUpdate = true;
+    };
+    const resetStar = (particle: (typeof particles)[number]) => {
+      const screenPosition = createScreenPosition();
+      particle.x = screenPosition.x;
+      particle.y = screenPosition.y;
+      particle.z = -(850 + Math.random() * 300);
     };
 
     const animate = (timestamp: number) => {
-      draw(timestamp / 1000);
+      const time = timestamp / 1000;
+      const delta = previousTimestamp === 0 ? 0 : Math.min((timestamp - previousTimestamp) / 1000, 0.05);
+      previousTimestamp = timestamp;
+
+      pointerX += (targetPointerX - pointerX) * 0.035;
+      pointerY += (targetPointerY - pointerY) * 0.035;
+      camera.position.x = pointerX * 8 + Math.sin(time * 0.18) * 1.5;
+      camera.position.y = -pointerY * 5 + Math.cos(time * 0.14) * 1.1;
+      camera.lookAt(camera.position.x, camera.position.y, -1);
+
+      particles.forEach((particle, index) => {
+        particle.z += particle.forwardSpeed * delta;
+        if (particle.z > -32) resetStar(particle);
+        updateStarPosition(index);
+      });
+      geometry.attributes.position.needsUpdate = true;
+      updateMeteorPositions(delta);
+      material.uniforms.uTime.value = time;
+      renderer.render(scene, camera);
       if (!reducedMotion && isVisible && document.visibilityState === "visible") {
         frame = window.requestAnimationFrame(animate);
       } else {
@@ -141,20 +360,45 @@ function HeroParticles() {
     const syncAnimation = () => {
       if (frame) window.cancelAnimationFrame(frame);
       frame = 0;
+      previousTimestamp = 0;
       if (isVisible && document.visibilityState === "visible") {
-        if (reducedMotion) draw(0);
+        if (reducedMotion) {
+          material.uniforms.uTime.value = 0;
+          renderer.render(scene, camera);
+        }
         else frame = window.requestAnimationFrame(animate);
       }
     };
     const resize = () => {
-      const bounds = canvas.getBoundingClientRect();
+      const bounds = container.getBoundingClientRect();
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       width = bounds.width;
       height = bounds.height;
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      if (reducedMotion) draw(0);
+      renderer.setPixelRatio(pixelRatio);
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      particles.forEach((_particle, index) => updateStarPosition(index));
+      geometry.attributes.position.needsUpdate = true;
+      updateMeteorPositions(0);
+      meteors.forEach((meteor, index) => {
+        meteorSizeAttribute.setX(index, (meteor.length * -meteor.z * fieldOfViewScale) / height);
+      });
+      meteorSizeAttribute.needsUpdate = true;
+      material.uniforms.uPixelRatio.value = pixelRatio;
+      material.uniforms.uViewportHeight.value = height;
+      meteorMaterial.uniforms.uPixelRatio.value = pixelRatio;
+      meteorMaterial.uniforms.uViewportHeight.value = height;
+      const currentEyeRadius = (isMobile ? 0.42 : Math.min(0.205, 280 / width)) * width + 24;
+      const eyeCenter = new THREE.Vector2(width * pixelRatio / 2, height * (1 - eyeCenterY) * pixelRatio);
+      material.uniforms.uEyeCenter.value.copy(eyeCenter);
+      material.uniforms.uEyeRadius.value = (currentEyeRadius + 16) * pixelRatio;
+      meteorMaterial.uniforms.uEyeCenter.value.copy(eyeCenter);
+      meteorMaterial.uniforms.uEyeRadius.value = (currentEyeRadius + 16) * pixelRatio;
+      if (reducedMotion) {
+        material.uniforms.uTime.value = 0;
+        renderer.render(scene, camera);
+      }
     };
     const observer = "IntersectionObserver" in window
       ? new IntersectionObserver(([entry]) => {
@@ -162,29 +406,39 @@ function HeroParticles() {
           syncAnimation();
         })
       : null;
+    const handlePointerMove = (event: PointerEvent) => {
+      targetPointerX = Math.max(-1, Math.min(1, (event.clientX / window.innerWidth - 0.5) * 2));
+      targetPointerY = Math.max(-1, Math.min(1, (event.clientY / window.innerHeight - 0.5) * 2));
+    };
 
     resize();
-    observer?.observe(canvas);
+    observer?.observe(container);
     syncAnimation();
     window.addEventListener("resize", resize);
     document.addEventListener("visibilitychange", syncAnimation);
+    hero?.addEventListener("pointermove", handlePointerMove);
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       observer?.disconnect();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", syncAnimation);
+      hero?.removeEventListener("pointermove", handlePointerMove);
+      geometry.dispose();
+      material.dispose();
+      meteorGeometry.dispose();
+      meteorMaterial.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="hero-particles" aria-hidden="true" />;
+  return <div ref={containerRef} className="hero-particles" aria-hidden="true" />;
 }
 
 export default function App() {
   const { t, i18n } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState<FilterCategory>("all");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [progress, setProgress] = useState(0);
   const [motionStatus, setMotionStatus] = useState<MotionStatus>("idle");
   const heroRef = useRef<HTMLElement>(null);
@@ -236,9 +490,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle("is-locked", menuOpen || Boolean(selectedProject));
+    document.body.classList.toggle("is-locked", menuOpen);
     return () => document.body.classList.remove("is-locked");
-  }, [menuOpen, selectedProject]);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (motionStatus !== "enabled") return;
@@ -293,16 +547,11 @@ export default function App() {
     heroRef.current.style.setProperty("--my", y.toFixed(3));
   };
 
-  const visibleProjects =
-    activeCategory === "all"
-      ? projects
-      : projects.filter((project) => project.category === activeCategory);
-
   const navigationItems = [
     ["01", t("navigation.home"), "#top"],
-    ["02", t("navigation.work"), "#work"],
-    ["03", t("navigation.studio"), "#studio"],
-    ["04", t("navigation.capabilities"), "#capabilities"],
+    ["02", t("navigation.work"), "#girar"],
+    ["03", t("navigation.studio"), "#montar"],
+    ["04", t("navigation.capabilities"), "#servir"],
     ["05", t("navigation.contact"), "#contact"],
   ];
 
@@ -314,7 +563,7 @@ export default function App() {
       <header className="site-header">
         <a className="brand" href="#top" aria-label={t("brand.homeLabel")}>
           <span className="brand-mark"><Mark /></span>
-          <span>VELURA<sup>®</sup></span>
+          <span>Monllue<sup>®</sup></span>
         </a>
         <span className="header-note">
           {t("header.note")}<br />{t("header.location")}
@@ -358,8 +607,8 @@ export default function App() {
             <span>{t("hero.digitalMatter")}</span>
             <span>{t("hero.motionCode")}</span>
           </p>
-          <h1 aria-label="VELURA">
-            {"VELURA".split("").map((letter, index) => (
+          <h1 aria-label="Monllue">
+            {"Monllue".split("").map((letter, index) => (
               <span key={index} style={{ "--i": index } as React.CSSProperties}>{letter}</span>
             ))}
           </h1>
@@ -403,136 +652,35 @@ export default function App() {
         </div>
       </section>
 
-      <section className="portal" aria-label={t("portal.ariaLabel")}>
-        <div className="portal-sticky">
-          <div className="portal-frame">
-            <img className="image-placeholder" src={placeholderImage} alt={t("hero.artworkAlt")} />
-          </div>
-          <p>{t("portal.statementFirst")}<br />{t("portal.statementSecond")}</p>
-          <span>{t("portal.scrollCue")}</span>
-        </div>
-      </section>
-
-      <section id="work" className="work">
-        <div className="section-label light">
-          <span>02</span><span>{t("sectionLabels.selectedWork")}</span><span>{t("sectionLabels.workPeriod")}</span>
-        </div>
-        <div className="work-heading">
-          <h2>{t("work.headingFirst")}<br /><em className="scroll-arrive from-right">{t("work.headingSecond")}</em></h2>
-          <p>{t("work.description")}</p>
-        </div>
-        <div className="filters" role="group" aria-label={t("work.filtersLabel")}>
-          {categories.map((category) => {
-            const count =
-              category === "all"
-                ? projects.length
-                : projects.filter((project) => project.category === category).length;
-
-            return (
-              <button
-                key={category}
-                className={activeCategory === category ? "active" : ""}
-                aria-pressed={activeCategory === category}
-                onClick={() => setActiveCategory(category)}
-              >
-                {t(`categories.${category}`)}<sup>{count}</sup>
-              </button>
-            );
-          })}
-        </div>
-        <div className="project-grid">
-          {visibleProjects.map((project) => (
-            <button
-              className={`project-card ${project.format}`}
-              key={project.id}
-              onClick={() => setSelectedProject(project)}
-              aria-label={t("work.openProject", { title: t(`projects.${project.id}.title`) })}
-            >
-              <div className="project-visual">
-                <img className="image-placeholder" src={placeholderImage} alt="" />
-                <div className="visual-noise" />
-                <span className="view-project">
-                  {t("work.viewProject")} <Arrow diagonal />
-                </span>
+      <div className="showcase" aria-label={t("showcase.ariaLabel")}>
+        {showcaseScenes.map((scene, index) => (
+          <section
+            id={scene}
+            className={`showcase-section showcase-${scene}`}
+            key={scene}
+            aria-labelledby={`${scene}-heading`}
+          >
+            <div className="showcase-stage">
+              <div className="showcase-copy">
+                <span className="showcase-index">{["I", "II", "III", "IV", "V"][index]}</span>
+                <p className="showcase-tagline scroll-arrive">{t(`showcase.${scene}.tagline`)}</p>
+                {scene !== "provar" && scene !== "restaurar" && (
+                  <p className="showcase-caption">{t(`showcase.${scene}.caption`)}</p>
+                )}
               </div>
-              <div className="project-meta">
-                <span>{project.number}</span>
-                <h3>{t(`projects.${project.id}.title`)}</h3>
-                <span>{t(`categories.${project.category}`)}</span>
+              <h2 id={`${scene}-heading`} className="showcase-heading scroll-arrive from-right">
+                {t(`showcase.${scene}.title`)}
+              </h2>
+              <div className="showcase-artwork" aria-hidden="true">
+                <span />
+                <span />
+                <span />
               </div>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="feature">
-        <div className="feature-media">
-          <img className="image-placeholder" src={placeholderImage} alt={t("feature.artworkAlt")} />
-          <div className="feature-scan" />
-          <button aria-label={t("feature.playAriaLabel")}>
-            <span>▶</span> {t("feature.play")}
-          </button>
-        </div>
-        <div className="feature-copy">
-          <span>{t("feature.label")}</span>
-          <h2>{t("feature.titleFirst")}<br />{t("feature.titleSecond")}</h2>
-          <div>
-            <p>{t("feature.description")}</p>
-            <p>{t("feature.credits")}<br />{t("feature.year")}</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="studio" className="studio">
-        <div className="section-label">
-          <span>03</span><span>{t("sectionLabels.studio")}</span><span>{t("sectionLabels.studioMeta")}</span>
-        </div>
-        <div className="studio-title">
-          <span>{t("studio.introFirst")}</span>
-          <h2>{t("studio.title")}</h2>
-          <span>{t("studio.introLast")}</span>
-        </div>
-        <div className="studio-composition">
-          <div className="studio-image">
-            <img className="image-placeholder" src={placeholderImage} alt={t("hero.artworkAlt")} />
-          </div>
-          <p>{t("studio.description")}</p>
-          <blockquote>{t("studio.quote")}</blockquote>
-        </div>
-      </section>
-
-      <section id="capabilities" className="capabilities">
-        <div className="section-label light">
-          <span>04</span><span>{t("sectionLabels.capabilities")}</span><span>{t("sectionLabels.capabilitiesMeta")}</span>
-        </div>
-        <p className="cap-intro">{t("capabilities.intro")}</p>
-        <div className="cap-list">
-          {capabilities.map((capability, index) => (
-            <div className="cap-row" key={capability}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{t(`capabilities.${capability}.title`)}</h3>
-              <p>{t(`capabilities.${capability}.description`)}</p>
-              <i><Arrow diagonal /></i>
+              <p className="showcase-credit">{t(`showcase.${scene}.credit`)}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="process">
-        <div className="section-label">
-          <span>05</span><span>{t("sectionLabels.process")}</span><span>{t("sectionLabels.processMeta")}</span>
-        </div>
-        <h2>
-          {t("process.think")}<br />
-          <span className="scroll-arrive from-left">{t("process.disturb")}</span><br />
-          {t("process.refine")}
-        </h2>
-        <div className="process-notes">
-          <p><sup>01</sup>{t("process.stepOne")}</p>
-          <p><sup>02</sup>{t("process.stepTwo")}</p>
-          <p><sup>03</sup>{t("process.stepThree")}</p>
-        </div>
-      </section>
+          </section>
+        ))}
+      </div>
 
       <section id="contact" className="contact">
         <picture className="contact-eye">
@@ -552,39 +700,13 @@ export default function App() {
       <footer>
         <a className="brand" href="#top" aria-label={t("brand.homeLabel")}>
           <span className="brand-mark"><Mark /></span>
-          <span>VELURA<sup>®</sup></span>
+          <span>Monllue<sup>®</sup></span>
         </a>
         <p>{t("footer.descriptionFirst")}<br />{t("footer.descriptionSecond")}</p>
         <p>{t("footer.copyright")}<br />{t("footer.imageNote")}</p>
         <a href="#top">{t("footer.backToTop")} ↑</a>
       </footer>
 
-      {selectedProject && (
-        <div
-          className="project-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={t(`projects.${selectedProject.id}.title`)}
-        >
-          <button className="modal-close" onClick={() => setSelectedProject(null)}>
-            {t("modal.close")} <span>×</span>
-          </button>
-          <div className="modal-visual">
-            <img className="image-placeholder" src={placeholderImage} alt="" />
-            <div className="visual-noise" />
-          </div>
-          <div className="modal-copy">
-            <span>
-              {selectedProject.number} / {t(`categories.${selectedProject.category}`)}
-            </span>
-            <h2>{t(`projects.${selectedProject.id}.title`)}</h2>
-            <p>{t(`projects.${selectedProject.id}.description`)}</p>
-            <p className="modal-note">
-              {t("modal.projectStudy")}<br />{t("modal.readyForImagery")}
-            </p>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
