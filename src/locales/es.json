@@ -1,14 +1,14 @@
 {
   "page": {
-    "title": "VELURA",
-    "description": "Explora el portafolio cinematográfico de VELURA: diseño digital, motion, arte 3D y experiencias creativas para marcas y colaboradores."
+    "title": "Monllue",
+    "description": "Explora el portafolio cinematográfico de Monllue: diseño digital, motion, arte 3D y experiencias creativas para marcas y colaboradores."
   },
   "language": {
     "selectorLabel": "Seleccionar idioma",
     "switchTo": "Cambiar idioma a {{language}}"
   },
   "brand": {
-    "homeLabel": "Inicio de VELURA"
+    "homeLabel": "Inicio de Monllue"
   },
   "header": {
     "note": "Atelier digital independiente",
@@ -19,9 +19,9 @@
     "index": "Índice / Navegación",
     "close": "Cerrar",
     "home": "Inicio",
-    "work": "Proyectos seleccionados",
-    "studio": "Estudio",
-    "capabilities": "Especialidades",
+    "work": "Girar",
+    "studio": "Montar",
+    "capabilities": "Servir",
     "contact": "Contacto",
     "location": "París / En todas partes",
     "ariaLabel": "Navegación principal"
@@ -30,7 +30,6 @@
     "creativeDirection": "Dirección creativa",
     "digitalMatter": "Materia digital",
     "motionCode": "Movimiento y código",
-    "artworkAlt": "Imagen provisional con el texto: falta colocar",
     "eyeAlt": "Primer plano circular de un iris verde y dorado",
     "statementLeftFirst": "Creamos experiencias",
     "statementLeftSecond": "digitales con presencia.",
@@ -43,7 +42,7 @@
   },
   "sectionLabels": {
     "position": "Enfoque",
-    "studioMark": "VELURA / ESTUDIO",
+    "studioMark": "MONLLUE / ESTUDIO",
     "selectedWork": "Proyectos seleccionados",
     "workPeriod": "2023—2025",
     "studio": "El estudio",
@@ -57,7 +56,7 @@
     "kickerFirst": "No es decoración.",
     "kickerSecond": "Es cambiar la percepción.",
     "statement": "Coreografiamos <em>luz, tipografía,</em> sonido y código en experiencias digitales que habitan el espacio entre una película, un objeto y un universo.",
-    "aside": "VELURA es un estudio creativo independiente que desarrolla identidades y experiencias digitales para personas vinculadas a la cultura."
+    "aside": "Monllue es un estudio creativo independiente que desarrolla identidades y experiencias digitales para personas vinculadas a la cultura."
   },
   "portal": {
     "ariaLabel": "Transición visual",
@@ -110,20 +109,19 @@
   },
   "feature": {
     "label": "Estudio destacado / 01:42",
-    "artworkAlt": "Imagen provisional con el texto: falta colocar",
     "playAriaLabel": "Reproducir la película del estudio",
     "play": "Reproducir la película del estudio",
     "titleFirst": "LA FORMA",
     "titleSecond": "RECUERDA",
     "description": "Un experimento cinematográfico sobre memoria, presión y transformación.",
     "credits": "Dirección / 3D / Motion",
-    "year": "VELURA, 2025"
+    "year": "MONLLUE, 2025"
   },
   "studio": {
     "introFirst": "Hacemos que lo",
     "title": "INESPERADO",
     "introLast": "parezca inevitable.",
-    "description": "VELURA integra estrategia, dirección de arte, diseño, motion y desarrollo en un proceso continuo. Pensar y hacer van de la mano.",
+    "description": "Monllue integra estrategia, dirección de arte, diseño, motion y desarrollo en un proceso continuo. Pensar y hacer van de la mano.",
     "quote": "«La pantalla no es una página. Es materia.»"
   },
   "capabilities": {
@@ -153,18 +151,51 @@
     "stepTwo": "Prototipamos en movimiento, no con promesas estáticas.",
     "stepThree": "Cuidamos cada detalle hasta el último cinco por ciento."
   },
+  "showcase": {
+    "ariaLabel": "Experiencias de producto",
+    "girar": {
+      "title": "Girar",
+      "tagline": "Tu producto, desde todos los ángulos.",
+      "caption": "0°",
+      "credit": "Monllue, marca propia de Mulon"
+    },
+    "provar": {
+      "title": "Probar",
+      "tagline": "Dan ganas de tocarlo.",
+      "caption": "",
+      "credit": "Casa Cobre, restaurante ficticio creado por Mulon"
+    },
+    "restaurar": {
+      "title": "Restaurar",
+      "tagline": "De gastado a nuevo, al desplazarte.",
+      "caption": "",
+      "credit": "Concepto: proyecto demostrativo para un taller de bolsos"
+    },
+    "montar": {
+      "title": "Montar",
+      "tagline": "Cada pieza en su sitio.",
+      "caption": "44 de 44 piezas",
+      "credit": "Concepto: proyecto demostrativo para un gimnasio"
+    },
+    "servir": {
+      "title": "Servir",
+      "tagline": "La bebida cambia. La taza se queda.",
+      "caption": "Café",
+      "credit": "Concepto: proyecto demostrativo para una cafetería"
+    }
+  },
   "contact": {
     "eyebrow": "Nuevas colaboraciones / 2025",
     "titleFirst": "HABLEMOS",
     "titleSecond": "AHORA.",
-    "emailLabel": "Enviar correo a VELURA",
+    "emailLabel": "Enviar correo a Monllue",
     "availability": "DISPONIBLES EN TODO EL MUNDO",
     "socials": "INSTAGRAM / ARE.NA / BEHANCE"
   },
   "footer": {
     "descriptionFirst": "Estudio creativo de",
     "descriptionSecond": "experiencias digitales.",
-    "copyright": "© 2025 VELURA",
+    "copyright": "© 2025 MONLLUE",
     "imageNote": "Todas las imágenes son estudios originales.",
     "backToTop": "Volver al inicio"
   },
