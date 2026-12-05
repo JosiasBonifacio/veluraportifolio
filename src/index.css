@@ -91,9 +91,10 @@ button * { pointer-events: none; }
 
 .showcase-section {
   --scene-accent: #d3a6ae;
+  --scene-background: #080907;
   height: 140svh;
   position: relative;
-  background: #080907;
+  background: var(--scene-background);
   color: var(--paper);
   view-timeline-name: --scene;
   view-timeline-axis: block;
@@ -107,7 +108,7 @@ button * { pointer-events: none; }
   overflow: hidden;
   isolation: isolate;
 }
-.showcase-stage.is-model-active { z-index: 4; }
+.showcase-stage.is-model-active { position: fixed; inset: 0; z-index: 4; background: var(--scene-background); }
 .showcase-model-host { position: absolute; width: 0; height: 0; overflow: hidden; }
 .showcase-model-canvas {
   position: absolute;
@@ -118,7 +119,7 @@ button * { pointer-events: none; }
   height: 100%;
   opacity: 0;
   pointer-events: none;
-  transition: opacity .55s ease;
+  
 }
 .showcase-model-canvas.is-visible { opacity: 1; }
 .showcase-model-status {
@@ -169,10 +170,10 @@ button * { pointer-events: none; }
 .showcase-heading.scroll-arrive.from-right { transform: translate(-50%, -50%) translateX(10vw); }
 .showcase-heading.scroll-arrive.is-visible { transform: translate(-50%, -50%); }
 .showcase-girar { --scene-accent: #d7aeb7; }
-.showcase-provar { --scene-accent: #c9955a; background: #100d0a; }
-.showcase-restaurar { --scene-accent: #bf956e; background: #14100d; }
-.showcase-montar { --scene-accent: #a9aaa5; background: #0c0d0c; }
-.showcase-servir { --scene-accent: #c29b79; background: #0d0c0a; }
+.showcase-provar { --scene-accent: #c9955a; --scene-background: #100d0a; }
+.showcase-restaurar { --scene-accent: #bf956e; --scene-background: #14100d; }
+.showcase-montar { --scene-accent: #a9aaa5; --scene-background: #0c0d0c; }
+.showcase-servir { --scene-accent: #c29b79; --scene-background: #0d0c0a; }
 .showcase-credit { position: absolute; z-index: 3; left: 4vw; bottom: 7vh; margin: 0; }
 
 .contact { min-height: 100vh; background: #06100f; position: relative; overflow: hidden; padding: 5vw 4vw 3vw; display: flex; flex-direction: column; justify-content: center; isolation: isolate; }
