@@ -153,6 +153,8 @@
   },
   "showcase": {
     "ariaLabel": "Experiencias de producto",
+    "modelLoading": "Cargando modelo 3D",
+    "modelError": "No se pudo cargar el modelo 3D.",
     "girar": {
       "title": "Girar",
       "tagline": "Tu producto, desde todos los ángulos.",
@@ -174,7 +176,7 @@
     "montar": {
       "title": "Montar",
       "tagline": "Cada pieza en su sitio.",
-      "caption": "44 de 44 piezas",
+      "caption": "73 piezas",
       "credit": "Concepto: proyecto demostrativo para un gimnasio"
     },
     "servir": {

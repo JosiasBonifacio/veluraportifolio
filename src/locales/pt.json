@@ -153,6 +153,8 @@
   },
   "showcase": {
     "ariaLabel": "Experiências de produto",
+    "modelLoading": "Carregando modelo 3D",
+    "modelError": "Não foi possível carregar o modelo 3D.",
     "girar": {
       "title": "Girar",
       "tagline": "Seu produto, de todos os ângulos.",
@@ -174,7 +176,7 @@
     "montar": {
       "title": "Montar",
       "tagline": "Cada peça no seu lugar.",
-      "caption": "44 de 44 peças",
+      "caption": "73 peças",
       "credit": "Conceito: projeto demonstrativo para uma academia"
     },
     "servir": {

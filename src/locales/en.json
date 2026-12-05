@@ -153,6 +153,8 @@
   },
   "showcase": {
     "ariaLabel": "Product experiences",
+    "modelLoading": "Loading 3D model",
+    "modelError": "The 3D model could not be loaded.",
     "girar": {
       "title": "Rotate",
       "tagline": "Your product, from every angle.",
@@ -174,7 +176,7 @@
     "montar": {
       "title": "Assemble",
       "tagline": "Every piece in its place.",
-      "caption": "44 of 44 pieces",
+      "caption": "73 pieces",
       "credit": "Concept: demonstration project for a gym"
     },
     "servir": {
