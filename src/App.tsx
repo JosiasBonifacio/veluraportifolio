@@ -5,6 +5,7 @@ import heroEyeImage from "./assets/hero-eye.png";
 import contactEyeImage from "./assets/emerald-eye-moody-light.png";
 import contactEyeMobileImage from "./assets/contact-eye-mobile.png";
 import LanguageSelector from "./components/LanguageSelector";
+import ShowcaseModels from "./components/ShowcaseModels";
 
 type DeviceOrientationConstructor = typeof DeviceOrientationEvent & {
   requestPermission?: () => Promise<"granted" | "denied">;
@@ -653,6 +654,7 @@ export default function App() {
       </section>
 
       <div className="showcase" aria-label={t("showcase.ariaLabel")}>
+        <ShowcaseModels />
         {showcaseScenes.map((scene, index) => (
           <section
             id={scene}
@@ -671,11 +673,6 @@ export default function App() {
               <h2 id={`${scene}-heading`} className="showcase-heading scroll-arrive from-right">
                 {t(`showcase.${scene}.title`)}
               </h2>
-              <div className="showcase-artwork" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
               <p className="showcase-credit">{t(`showcase.${scene}.credit`)}</p>
             </div>
           </section>
